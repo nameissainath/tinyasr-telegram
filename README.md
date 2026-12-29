@@ -27,10 +27,15 @@ Production mode sends Cross-Origin-Opener-Policy / Cross-Origin-Embedder-Policy 
 
 ## Showcase on GitHub Pages
 
-1. Push this project to a GitHub repository (public, so Pages can serve it).
-2. In the repo: **Settings → Pages → Source: GitHub Actions**.
-3. The workflow in `.github/workflows/pages.yml` builds a static export and publishes it.
-4. Share `https://<you>.github.io/<repo>/`.
+The workflow in `.github/workflows/pages.yml` builds a static export and pushes it to the `gh-pages` branch.
+
+Then, once, in the repo: **Settings → Pages → Build and deployment**.
+
+1. **Source:** Deploy from a branch
+2. **Branch:** `gh-pages` / `/ (root)`
+3. Save
+
+Share `https://<you>.github.io/<repo>/`. For this project that is [https://nameissainath.github.io/tinyasr-telegram/](https://nameissainath.github.io/tinyasr-telegram/).
 
 The first visit registers a service worker so GitHub Pages can emulate the isolation headers it cannot set itself. Speech models still stream from Hugging Face on first use; they are too large to keep in git.
 
