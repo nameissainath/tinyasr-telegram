@@ -331,21 +331,22 @@ export function Transcriber() {
             <li>Models are ~30–38 MiB each. After the first download they cache in this browser.</li>
             <li>Punctuation, capitalization, and word timestamps come from TinyASR itself.</li>
             <li>
-              Engine:{" "}
+              Language packs load from{" "}
               <a
                 className="underline underline-offset-2 hover:text-foreground"
-                href="https://github.com/dkaraush/tinyasr"
+                href="https://huggingface.co/TelegramMessenger/TinyASR"
                 target="_blank"
                 rel="noreferrer"
               >
-                dkaraush/tinyasr
+                Hugging Face
               </a>
+              . The recognizer WASM is bundled in this app.
             </li>
           </ul>
           <Separator />
           <p className="text-xs leading-5 text-muted-foreground">
-            Fork this repo and enable GitHub Pages to put a live demo on your
-            profile. Models stream from Hugging Face on first use.
+            Speech models stream from Hugging Face on first use (~32 MB) and then
+            stay cached in this browser.
           </p>
         </aside>
       </section>
@@ -475,12 +476,7 @@ export function Transcriber() {
       )}
 
       <footer className="pb-8 text-center text-xs text-muted-foreground">
-        TinyASR by{" "}
-        <a className="underline underline-offset-2" href="https://github.com/dkaraush/tinyasr">
-          Dmytro Karaush
-        </a>
-        {" · "}
-        models on{" "}
+        TinyASR models from{" "}
         <a
           className="underline underline-offset-2"
           href="https://huggingface.co/TelegramMessenger/TinyASR"
@@ -488,13 +484,7 @@ export function Transcriber() {
           Hugging Face
         </a>
         {" · "}
-        official demo{" "}
-        <a
-          className="underline underline-offset-2"
-          href="https://dkaraush.github.io/tinyasr/web/"
-        >
-          tinyasr/web
-        </a>
+        Apache-2.0
       </footer>
     </div>
   );

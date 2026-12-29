@@ -211,8 +211,6 @@ export function sessionCode(file: string, lang: string) {
 
 export const MODEL_SOURCES = [
   "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models",
-  "https://cdn.jsdelivr.net/gh/dkaraush/tinyasr@main/models",
-  "https://dkaraush.github.io/tinyasr/models",
 ];
 
 export const SUPPORT_FILES = {

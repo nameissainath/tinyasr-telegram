@@ -1,8 +1,8 @@
 # Booth
 
-On-device speech-to-text in the browser, powered by [TinyASR](https://github.com/dkaraush/tinyasr).
+On-device speech-to-text in the browser, using [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) models from Hugging Face.
 
-Audio is captured on this device, resampled to 16 kHz, and recognized in WebAssembly. Nothing is uploaded to a speech API. Language packs (~30–38 MiB) download on first use from [Hugging Face](https://huggingface.co/TelegramMessenger/TinyASR) and then cache in the browser.
+Audio is captured on this device, resampled to 16 kHz, and recognized in WebAssembly bundled with this app. Nothing is uploaded to a speech API. Language packs (~30–38 MiB) download on first use from Hugging Face and then cache in the browser.
 
 - 75 languages and script variants
 - Live microphone dictation plus file / drag-and-drop transcription
@@ -27,9 +27,7 @@ Production mode sends Cross-Origin-Opener-Policy / Cross-Origin-Embedder-Policy 
 
 ## Showcase on GitHub Pages
 
-Yes — this repo is set up for that.
-
-1. Push the project to a GitHub repository (public, so Pages can serve it).
+1. Push this project to a GitHub repository (public, so Pages can serve it).
 2. In the repo: **Settings → Pages → Source: GitHub Actions**.
 3. The workflow in `.github/workflows/pages.yml` builds a static export and publishes it.
 4. Share `https://<you>.github.io/<repo>/`.
@@ -40,4 +38,4 @@ Microphone access requires HTTPS (GitHub Pages provides that) or localhost.
 
 ## License
 
-Apache-2.0, matching TinyASR. The WASM engine, Silero VAD, TinyLID, TinyPar, and language packs are from [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) and [TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR).
+Apache-2.0. Language packs and related runtime files are from [TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR).

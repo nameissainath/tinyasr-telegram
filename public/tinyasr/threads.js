@@ -1,4 +1,4 @@
-/* Shared WASM boot for TinyASR workers (Apache-2.0, dkaraush/tinyasr). */
+/* Shared WASM boot for TinyASR workers (Apache-2.0). */
 let MEM,
   H = 0,
   ctl,

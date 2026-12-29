@@ -176,9 +176,7 @@ Apache License
    END OF TERMS AND CONDITIONS
 
    Copyright 2026 Booth contributors
-   TinyASR WebAssembly, models, and C API: Copyright Telegram Messenger and
-   Dmytro Karaush, licensed under Apache License 2.0.
-   https://github.com/dkaraush/tinyasr
+   TinyASR models and runtime: TelegramMessenger/TinyASR, Apache License 2.0.
    https://huggingface.co/TelegramMessenger/TinyASR
 
    Licensed under the Apache License, Version 2.0 (the "License");
