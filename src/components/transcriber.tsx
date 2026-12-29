@@ -327,26 +327,14 @@ export function Transcriber() {
             Why on-device
           </h2>
           <ul className="space-y-3 text-sm leading-5 text-muted-foreground">
-            <li>Audio is resampled to 16 kHz and scored in this tab. Nothing is posted to a speech API.</li>
-            <li>Models are ~30–38 MiB each. After the first download they cache in this browser.</li>
-            <li>Punctuation, capitalization, and word timestamps come from TinyASR itself.</li>
-            <li>
-              Language packs load from{" "}
-              <a
-                className="underline underline-offset-2 hover:text-foreground"
-                href="https://huggingface.co/TelegramMessenger/TinyASR"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Hugging Face
-              </a>
-              . The recognizer WASM is bundled in this app.
-            </li>
+            <li>Your microphone stays in this tab. Nothing is sent to a speech API.</li>
+            <li>A language pack (~32 MB) downloads once from Hugging Face, then this browser reuses it.</li>
+            <li>Punctuation, capitalization, and word timestamps are produced locally.</li>
           </ul>
           <Separator />
           <p className="text-xs leading-5 text-muted-foreground">
-            Speech models stream from Hugging Face on first use (~32 MB) and then
-            stay cached in this browser.
+            Recognition runs in WebAssembly inside this page. After the first
+            model download, you can keep dictating without uploading audio.
           </p>
         </aside>
       </section>
