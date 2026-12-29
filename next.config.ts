@@ -22,20 +22,24 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async headers() {
-    // COEP breaks Next.js HMR in `next dev`. Production + GitHub Pages (via sw.js) isolate for WASM threads.
-    if (isPages || process.env.NODE_ENV !== "production") return [];
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-          { key: "Cross-Origin-Embedder-Policy", value: "require-corp" },
-          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
-        ],
-      },
-    ];
-  },
+  ...(!isPages
+    ? {
+        async headers() {
+          // COEP breaks Next.js HMR in `next dev`. Production isolates for WASM threads.
+          if (process.env.NODE_ENV !== "production") return [];
+          return [
+            {
+              source: "/:path*",
+              headers: [
+                { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+                { key: "Cross-Origin-Embedder-Policy", value: "require-corp" },
+                { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+              ],
+            },
+          ];
+        },
+      }
+    : {}),
 };
 
 export default nextConfig;
